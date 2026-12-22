@@ -1,0 +1,244 @@
+.site a:where(:not(.brand, .draw)) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 750;
+}
+nav a:hover {
+  color: var(--accent);
+}
+.guide {
+  margin: 76px 0 32px;
+}
+.guide section {
+  scroll-margin-top: 36px;
+}
+.guide h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -1.3px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.guide h3 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.guide p {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink) 40%, var(--muted));
+}
+.sample,
+.sample span,
+.sequence b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sample {
+  height: 128px;
+  border-radius: 22px;
+  margin-bottom: 22px;
+  color: #28203d;
+  background: var(--pale);
+}
+.sample span,
+.sequence b {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #35246514;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sample b {
+  font:
+    700 21px "Space Grotesk Variable",
+    sans-serif;
+}
+.pick {
+  background: #fff1c9;
+  color: #bb7914;
+}
+.pick span {
+  background: #ffdc57;
+  color: #28203d;
+  transform: rotate(-4deg);
+  box-shadow: 0 4px #eebb39;
+}
+.pick svg:first-child {
+  align-self: flex-start;
+  margin-top: 23px;
+}
+.pick > svg:last-child {
+  align-self: flex-end;
+  margin-bottom: 24px;
+}
+.sequence {
+  background: #d3f7ef;
+}
+.sequence b {
+  border-radius: 50%;
+  width: 46px;
+  color: #653be5;
+}
+.sequence b:last-child {
+  background: #653be5;
+  color: white;
+}
+.guide aside {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(110deg, #5930da, #7948f7);
+  border-radius: 24px;
+  padding: 34px 42px;
+  margin: 56px 0 72px;
+  color: white;
+}
+.guide aside > svg {
+  color: #ffdc57;
+  flex: none;
+  transform: rotate(-16deg);
+}
+.guide aside p {
+  color: #f8f5ff;
+  max-width: 580px;
+}
+.guide aside a {
+  white-space: nowrap;
+  background: #ffdc57;
+  color: #28203d;
+  padding: 15px 20px;
+  border-radius: 14px;
+  margin-left: auto;
+}
+.guide aside a:hover {
+  background: #ffe782;
+}
+#duvidas {
+  max-width: 760px;
+  margin: auto;
+}
+details {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 22px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  color: var(--accent);
+  flex: none;
+}
+details[open] svg {
+  transform: rotate(45deg);
+}
+details p {
+  padding: 0 28px 22px 0;
+}
+@media (max-width: 920px) {
+  .steps {
+    gap: 16px;
+  }
+  .guide h3 {
+    font-size: 18px;
+  }
+  .pick > svg,
+  .guide aside > svg {
+    display: none;
+  }
+  .guide aside {
+    padding: 26px;
+  }
+}
+@media (max-width: 730px) {
+  nav .faqLink {
+    display: none;
+  }
+  .guide {
+    margin-top: 48px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .sample {
+    margin-bottom: 15px;
+    height: 108px;
+  }
+  .pick > svg {
+    display: block;
+  }
+  .guide aside {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+    margin: 36px 0 48px;
+  }
+  .guide aside a {
+    margin: 0;
+  }
+  .guide h2 {
+    margin-bottom: 22px;
+  }
+}
+a.brand {
+  color: inherit;
+  text-decoration: none;
+}
+.intro h1 {
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.08;
+}
+.intro p {
+  max-width: min(40vw, 390px);
+  line-height: 1.65;
+  margin: 18px 0 30px;
+}
+.intro a.draw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0 32px;
+  text-decoration: none;
+}
+.intro a.draw:hover {
+  background: #ffe782;
+  transform: translateY(-2px);
+}
+@media (max-width: 730px) {
+  .intro h1 {
+    text-align: center;
+    font-size: clamp(30px, 8.5vw, 40px);
+  }
+  .intro p {
+    max-width: 330px;
+    margin: 12px 0 0;
+  }
+  .intro a.draw {
+    width: 100%;
+  }
+}
