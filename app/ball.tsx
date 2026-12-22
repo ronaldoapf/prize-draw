@@ -1,9 +1,11 @@
 export default function Ball({
+  children,
   value,
   duration,
   rolling = false,
   animate = true,
 }: {
+  children?: React.ReactNode;
   value?: number;
   duration?: number;
   rolling?: boolean;
@@ -62,6 +64,7 @@ export default function Ball({
           {value ?? "?"}
         </div>
       </div>
+      {children}
       <span className="sr" role="status">
         {rolling ? "Sorteando" : value && `Número sorteado: ${value}`}
       </span>

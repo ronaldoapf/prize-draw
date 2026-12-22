@@ -1,0 +1,100 @@
+.roll,
+.finish {
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px #32117c55);
+}
+.roll {
+  animation: enter 150ms ease-out;
+}
+.roll .left,
+.roll .right {
+  animation: strike 160ms ease-in-out infinite;
+}
+.roll .right {
+  animation-delay: -80ms;
+}
+.roll .spark {
+  opacity: 0;
+}
+.cymbal {
+  transform: rotate(9deg);
+}
+.finish {
+  animation: exit 260ms 490ms ease-in forwards;
+}
+.finish .right {
+  animation: crash 380ms ease-out forwards;
+}
+.finish .left {
+  transform: rotate(-24deg);
+}
+.finish .cymbal {
+  animation: wobble 600ms ease-out;
+}
+.finish .spark {
+  animation: flash 460ms ease-out forwards;
+}
+@keyframes strike {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-34deg);
+  }
+}
+@keyframes crash {
+  0% {
+    transform: rotate(-26deg);
+  }
+  14% {
+    transform: rotate(-80deg);
+  }
+  100% {
+    transform: rotate(-42deg);
+  }
+}
+@keyframes wobble {
+  9% {
+    transform: rotate(23deg);
+  }
+  26% {
+    transform: rotate(-4deg);
+  }
+  44% {
+    transform: rotate(17deg);
+  }
+  62% {
+    transform: rotate(3deg);
+  }
+  80% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes flash {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@keyframes exit {
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll,
+  .finish {
+    display: none;
+  }
+}

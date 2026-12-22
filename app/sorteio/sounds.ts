@@ -1,34 +1,48 @@
-// Envelopes curtos suavizam o início e o fim de cada nota.
-function note(
-  ctx: AudioContext,
-  hz: number,
-  endHz: number,
-  volume: number,
-  length: number,
-  delay = 0,
-) {
-  const start = ctx.currentTime + delay;
-  const oscillator = ctx.createOscillator();
+// Mixagem de duas gravações CC0, com o ataque do prato aos 10 segundos.
+// https://freesound.org/people/MissloonerVoiceOver255/sounds/569113/
+// https://freesound.org/people/Scheffler/sounds/201211/
+const crashAt = 10;
+let recording: Promise<AudioBuffer | null> | undefined;
+
+export function preloadAudio() {
+  recording ??= fetch("/rufar.mp3")
+    .then((response) => {
+      if (!response.ok) throw new Error("Áudio indisponível");
+      return response.arrayBuffer();
+    })
+    .then((data) => new OfflineAudioContext(2, 1, 44100).decodeAudioData(data))
+    .catch(() => {
+      recording = undefined;
+      return null;
+    });
+  return recording;
+}
+
+export async function drumRoll(ctx: AudioContext, seconds: number) {
+  const end = ctx.currentTime + seconds;
+  const buffer = await preloadAudio();
+  const now = ctx.currentTime;
+  if (!buffer || ctx.state === "closed" || now >= end) return;
+
+  // Comece pelo trecho que termina na revelação, preservando o ritmo original.
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
   const gain = ctx.createGain();
-  oscillator.frequency.setValueAtTime(hz, start);
-  oscillator.frequency.exponentialRampToValueAtTime(endHz, start + length);
-  gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(volume, start + 0.006);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
-  oscillator.connect(gain).connect(ctx.destination);
-  oscillator.start(start);
-  oscillator.stop(start + length);
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(0.65, Math.min(now + 0.035, end));
+  gain.gain.linearRampToValueAtTime(0.85, end);
+  source.connect(gain).connect(ctx.destination);
+  source.start(now, crashAt - (end - now), end - now);
 }
 
-export function suspense(ctx: AudioContext, progress: number) {
-  const pitch = 1 + progress;
-  note(ctx, 280 * pitch, 85 * pitch, 0.12, 0.19);
-  note(ctx, 830 * pitch, 490 * pitch, 0.035, 0.055);
-}
+export async function cymbalCrash(ctx: AudioContext) {
+  const buffer = await preloadAudio();
+  if (!buffer || ctx.state === "closed") return;
 
-export function chime(ctx: AudioContext) {
-  [523.25, 659.25, 783.99, 1046.5].forEach((hz, i) => {
-    note(ctx, hz, hz, 0.095, 0.55, i * 0.065);
-    note(ctx, hz * 2, hz * 2, 0.015, 0.2, i * 0.065);
-  });
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const gain = ctx.createGain();
+  gain.gain.value = 0.85;
+  source.connect(gain).connect(ctx.destination);
+  source.start(0, crashAt);
 }

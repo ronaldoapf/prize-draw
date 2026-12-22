@@ -15,7 +15,8 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { useDrawSession } from "../site";
-import { suspense, chime } from "./sounds";
+import { drumRoll, cymbalCrash, preloadAudio } from "./sounds";
+import Drums from "./drums";
 import Ball from "../ball";
 
 const durations = [0.5, 1, 1.8, 2, 3, 5, 10];
@@ -51,10 +52,12 @@ export default function Sorteio() {
   const [animate, setAnimate] = useState(false);
   const [duration, setDuration] = useState(1.8);
   const [preview, setPreview] = useState<number | null>(null);
+  const [finishing, setFinishing] = useState(false);
   const rolling = preview !== null;
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
+    void preloadAudio();
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -109,6 +112,8 @@ export default function Sorteio() {
 
   function draw() {
     if (error || done || rolling) return;
+    window.clearTimeout(timer.current);
+    setFinishing(false);
     if (sound) startAudio();
     if (!animate) return reveal();
 
@@ -117,14 +122,16 @@ export default function Sorteio() {
     const started = performance.now();
     const count = total - draws.length;
     let index = Math.floor(Math.random() * count);
+    if (audio.current) void drumRoll(audio.current, duration);
     function tick() {
       const elapsed = performance.now() - started;
       if (elapsed >= durationMs) {
         setPreview(null);
+        setFinishing(true);
+        timer.current = window.setTimeout(() => setFinishing(false), 750);
         reveal();
         return;
       }
-      if (audio.current) suspense(audio.current, elapsed / durationMs);
       setPreview(start + (swaps.current.get(index) ?? index));
       if (count > 1) {
         const offset = 1 + Math.floor(Math.random() * (count - 1));
@@ -149,7 +156,7 @@ export default function Sorteio() {
     remaining.set(index, remaining.get(last) ?? last);
     remaining.delete(last);
     setDraws([...draws, next]);
-    if (audio.current) chime(audio.current);
+    if (audio.current) void cymbalCrash(audio.current);
   }
 
   return (
@@ -280,7 +287,11 @@ export default function Sorteio() {
             }
             rolling={rolling}
             animate={animate}
-          />
+          >
+            {animate && (rolling || (active && finishing)) && (
+              <Drums rolling={rolling} />
+            )}
+          </Ball>
         </section>
         <section className="history">
           <div className="heading">
